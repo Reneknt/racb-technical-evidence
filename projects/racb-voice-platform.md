@@ -1,19 +1,19 @@
 # RACB Voice Platform (ANA)
 
-> **Governed realtime voice and telephony platform engineering with durable operational state, deterministic authority boundaries and controlled release preparation.**
+> **Governed realtime voice and telephony platform engineering with durable operational state, deterministic authority boundaries and failure-aware release execution foundations.**
 
 | Attribute | Current evidence status |
 |---|---|
-| Evidence level | **Repository-Documented Implementation + Bounded Slice Validation** |
+| Evidence level | **Repository-Documented Implementation + Bounded Slice Validation + Cutover Engineering** |
 | Implementation repository | Private |
-| Maturity | **Active Development — Staged Release, Cutover Not Established** |
+| Maturity | **Active Development — Cutover Bridge Implemented, Production Cutover Not Established** |
 | Primary capability | AI & Agentic Systems |
 | Secondary capability | AI Operations & Governance |
 | Telephony ingress | Twilio webhooks and bidirectional Media Streams |
 | Realtime adapter | OpenAI Realtime |
 | Operational store | PostgreSQL |
-| Deployment engineering | Immutable packaging, staging/preflight and cutover-state foundations |
-| Snapshot reviewed | 2026-10-10 |
+| Deployment engineering | Immutable packaging, staging/preflight, cutover executor and VPS-local Docker bridge |
+| Snapshot reviewed | 2026-10-25 (repository evidence review; no live runtime inspection) |
 
 ## Overview
 
@@ -43,7 +43,7 @@ The dashed adapter path is **future integration scope**, not evidence of complet
 
 ## Documented implementation
 
-The private repository describes:
+The private repository documents:
 
 - Twilio inbound webhook and authenticated bidirectional Media Streams ingress.
 - Call/stream correlation, lifecycle state and aggregate media counters.
@@ -54,6 +54,8 @@ The private repository describes:
 - Deterministic capability/authority boundary that rejects unsupported actions.
 - Immutable release packaging and runtime release identity.
 - Staging/preflight and crash-safe cutover journal/lock foundations.
+- Runtime-neutral prepare/mutation executor with release-identity checks, rollback sequencing, protected historical-container checks and fail-closed handling of ambiguous states.
+- VPS-local Docker adapter and detached launcher bridge for prepare, execute and status, with dedicated tests and a deployment runbook. The bridge is repository-implemented; no VPS execution or production cutover is established by the reviewed status document.
 
 ## Validation evidence
 
@@ -61,7 +63,7 @@ The project README records validation for the operational foundation, telephony 
 
 That historical acceptance demonstrates a bounded realtime slice. It does **not** establish that the currently staged target release is production-deployed.
 
-The reviewed README also describes a local VPS adapter/launcher bridge as uncommitted and not run on the VPS. No later cutover is asserted without additional release-specific evidence.
+The repository's September 28 commit includes the VPS-local Docker adapter and detached launcher, along with dedicated tests and a runbook. Some committed documentation still refers to this bridge as *uncommitted*, reflecting an earlier working-tree snapshot. Its inclusion in Git does not demonstrate that the bridge was run on the VPS or that a production cutover occurred. No later cutover is asserted without release-specific evidence.
 
 ## Verified technology profile
 
@@ -73,7 +75,7 @@ The reviewed README also describes a local VPS adapter/launcher bridge as uncomm
 | Call lifecycle | Durable state and operational events |
 | Safety boundary | Deterministic capability/authority checks |
 | Escalation | Human handoff queue and packet |
-| Deployment | Release packaging, preflight and cutover-state foundations |
+| Deployment | Release packaging, preflight, cutover executor, Docker adapter and detached launcher (deployment not established) |
 | Source control | Git / private GitHub repository |
 
 ## Capabilities demonstrated
@@ -82,14 +84,14 @@ The reviewed README also describes a local VPS adapter/launcher bridge as uncomm
 - State and idempotency design for event-driven systems.
 - Separation of conversational inference from business-action authority.
 - Human escalation and controlled handoff.
-- Release identity, staged deployment and failure-aware cutover preparation.
+- Release identity, staged deployment, rollback-aware cutover execution design and VPS-local deployment adapter engineering.
 - Bounded validation claims and explicit operational limits.
 
 ## Deliberate boundaries
 
 This snapshot does **not** establish:
 
-- Production cutover of the documented staged target.
+- Production cutover of the documented staged target or a completed end-to-end VPS cutover acceptance.
 - Production-ready Twenty CRM, scheduling or n8n adapters.
 - Full customer provisioning and deployment automation.
 - Production-ready authentication and deployment of the Handoff Console.
@@ -97,11 +99,11 @@ This snapshot does **not** establish:
 
 ## Evidence classification
 
-**REPOSITORY-DOCUMENTED IMPLEMENTATION** — the private repository describes the operational foundation, ingress, realtime runtime, deterministic gateway and deployment components.
+**REPOSITORY-DOCUMENTED IMPLEMENTATION** — the private repository contains the operational foundation, ingress, realtime runtime, deterministic gateway, cutover executor, VPS-local Docker adapter and detached launcher.
 
 **BOUNDED SLICE VALIDATION** — historical records cover foundation, ingress and controlled live realtime telephony acceptance within their documented scope.
 
-**ACTIVE DEVELOPMENT** — the current staged release, production adapters and broader operational rollout are not represented as complete.
+**ACTIVE DEVELOPMENT** — deployment adapter code exists, but production cutover of the staged release, business-system adapters and broader operational rollout are not represented as complete.
 
 ## Disclosure boundary
 
