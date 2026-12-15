@@ -70,6 +70,30 @@ Governed telephony ingress and realtime voice engineering with historical slice 
 
 ### [RACB Content Platform](./racb-content-platform.md)
 
-n8n-based content automation foundation with validated PostgreSQL bootstrap, workflow artifacts and editorial pipeline design. Publication, including carousel publishing, remains unverified for Content Platform. The [RACB Postmaker Phase 3A validation record](racb-content-platform.md#publication-and-development-boundary) documents the text-only publication through the official LinkedIn API.
+n8n-based content automation foundation with validated PostgreSQL bootstrap, workflow artifacts and editorial pipeline design. Publication, including carousel publishing, remains unverified for Content Platform. The [RACB Postmaker Phase 3A validation record](racb-postmaker.md#validation-evidence) documents the text-only publication through the official LinkedIn API.
 
 **Evidence:** Repository-Documented Implementation + Infrastructure Bootstrap Validation. **Maturity:** Development Paused / Standby.
+
+### [RACB Postmaker](./racb-postmaker.md)
+
+Self-hosted editorial automation with approval and publishing controls. The operator validated one live personal-profile text publication. Independent offline re-audit closed Phase 3A.
+
+**Evidence:** Verified Implementation + Bounded Live Validation + Independent Offline Re-audit. **Maturity:** Phase 3A Closed — Personal-Profile Text Publishing Validated.
+
+### [RACB Logistics Operations Automation](./racb-logistics-operations-automation.md)
+
+Anonymized component evidence for document processing, supervised reconciliation, exception reporting, and read-only operations commands.
+
+**Evidence:** Verified Component Implementation + Isolated Tests + Bounded Operational Validation. **Maturity:** Operational Components with Separate Validation Scopes.
+
+### [RACB Interview Navigator](./racb-interview-navigator.md)
+
+Evidence retrieval and referenced answers in a tablet-oriented prototype, with fictional-data evaluations and a dated local availability observation.
+
+**Evidence:** Verified Implementation + Synthetic and Offline Evaluation + Bounded Model Smoke Test. **Maturity:** Tested Prototype.
+
+### [RACB Operations Control Center (REOS)](./racb-operations-control-center.md)
+
+Internal engineering standards and operational tools for sprint state, deadlines, journaling, and notifications.
+
+**Evidence:** Verified Implementation + Historical Local Validation + Recorded Notification Delivery. **Maturity:** Internal Engineering and Operations Tooling.

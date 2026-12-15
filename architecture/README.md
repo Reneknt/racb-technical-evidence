@@ -17,6 +17,10 @@ The architectural explanations and diagrams are maintained alongside each projec
 | [RACB Voice Platform](../projects/racb-voice-platform.md) | Telephony ingress, realtime voice and deterministic authority |
 | [RACB Content Platform](../projects/racb-content-platform.md) | Content workflows and publishing validation boundaries |
 | [AgentConfig Auditor](../projects/agentconfig-auditor.md#extensible-architecture) | Deterministic preflight rule engine |
+| [RACB Postmaker](../projects/racb-postmaker.md#architecture-and-publishing-controls) | Editorial workflow, publication state, and authorization controls |
+| [RACB Logistics Operations Automation](../projects/racb-logistics-operations-automation.md#component-architecture-and-evidence) | Document intake, reconciliation, auditing, and bounded command dispatch |
+| [RACB Interview Navigator](../projects/racb-interview-navigator.md#architecture-and-interaction) | Local evidence retrieval, contextual composition, and referenced answers |
+| [RACB Operations Control Center (REOS)](../projects/racb-operations-control-center.md#architecture-and-controls) | Engineering governance, sprint state, event dispatch, and notifications |
 
 The diagrams are explanatory representations, not exports of private production topology. They do not imply that all depicted components are deployed or production-validated. See each case for its specific maturity and evidence classification.
 

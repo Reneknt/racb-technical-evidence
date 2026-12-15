@@ -4,7 +4,7 @@
 
 ## What is documented
 
-Content workflow architecture, PostgreSQL bootstrap validation and the editorial automation foundation. Content Platform is on standby, with publication and broader approval flows still unverified. The separate [RACB Postmaker Phase 3A validation record](../../projects/racb-content-platform.md#publication-and-development-boundary) documents a text-only publication through the official LinkedIn API.
+Content workflow architecture, PostgreSQL bootstrap validation and the editorial automation foundation. Content Platform is on standby, with publication and broader approval flows still unverified. The separate [RACB Postmaker Phase 3A validation record](../../projects/racb-postmaker.md#validation-evidence) documents a text-only publication through the official LinkedIn API.
 
 ## Public artifact status
 

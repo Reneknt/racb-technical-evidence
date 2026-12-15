@@ -27,13 +27,17 @@ This evidence center documents implemented engineering work, validation boundari
 | [AgentConfig Auditor](projects/agentconfig-auditor.md) | Deterministic agent configuration preflight |
 | [RACB Connect](projects/racb-connect.md) | Production conversion gateway and operational integration |
 | [Turno](projects/turno.md) | Commissioned multi-tenant appointment platform, pre-production |
+| [RACB Postmaker](projects/racb-postmaker.md) | Editorial controls, bounded LinkedIn validation and independent offline re-audit |
+| [RACB Logistics Operations Automation](projects/racb-logistics-operations-automation.md) | Document processing, supervised reconciliation and read-only auditing |
+| [RACB Operations Control Center (REOS)](projects/racb-operations-control-center.md) | Internal engineering governance, sprint tracking and notification validation |
 
 ### Development snapshots
 
-These snapshots cover **active development** and **standby** projects.
+These snapshots cover **tested prototypes**, **active development**, and **standby** projects.
 
+- [RACB Interview Navigator](projects/racb-interview-navigator.md) — tested prototype for evidence retrieval and referenced answers, with current availability unverified.
 - [RACB Voice Platform (ANA)](projects/racb-voice-platform.md) — governed telephony and realtime voice engineering, with historical slice validation and production cutover pending.
-- [RACB Content Platform](projects/racb-content-platform.md) — n8n/PostgreSQL content automation foundation on standby. Bootstrap was validated. Publication remains unverified. The separate [RACB Postmaker Phase 3A validation record](projects/racb-content-platform.md#publication-and-development-boundary) documents a text-only publication through the official LinkedIn API.
+- [RACB Content Platform](projects/racb-content-platform.md) — n8n/PostgreSQL content automation foundation on standby. Bootstrap was validated. Publication remains unverified. The separate [RACB Postmaker Phase 3A validation record](projects/racb-postmaker.md#validation-evidence) documents a text-only publication through the official LinkedIn API.
 
 ## Evidence and disclosure
 
