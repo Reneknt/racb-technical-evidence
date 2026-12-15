@@ -13,7 +13,8 @@
 | Realtime adapter | OpenAI Realtime |
 | Operational store | PostgreSQL |
 | Deployment engineering | Immutable packaging, staging/preflight, cutover executor and VPS-local Docker bridge |
-| Snapshot reviewed | 2026-10-25 (repository evidence review; no live runtime inspection) |
+| Repository evidence snapshot | 2026-10-25 (no live runtime inspection) |
+| Local runtime observation | 2026-12-13 (database health and local route check) |
 
 ## Overview
 
@@ -65,6 +66,10 @@ That historical acceptance demonstrates a bounded realtime slice. It does **not*
 
 The repository's September 28 commit includes the VPS-local Docker adapter and detached launcher, along with dedicated tests and a runbook. Some committed documentation still refers to this bridge as *uncommitted*, reflecting an earlier working-tree snapshot. Its inclusion in Git does not demonstrate that the bridge was run on the VPS or that a production cutover occurred. No later cutover is asserted without release-specific evidence.
 
+### December runtime observation
+
+On 2026-12-13, the Voice PostgreSQL container was healthy in [Homelab](homelab.md#secure-service-publication). The local proxy returned HTTP `502` for the Voice application route. End-to-end application availability and cutover of the staged release remain unverified.
+
 ## Verified technology profile
 
 | Area | Documented implementation |
@@ -102,6 +107,8 @@ This snapshot does **not** establish:
 **REPOSITORY-DOCUMENTED IMPLEMENTATION** — the private repository contains the operational foundation, ingress, realtime runtime, deterministic gateway, cutover executor, VPS-local Docker adapter and detached launcher.
 
 **BOUNDED SLICE VALIDATION** — historical records cover foundation, ingress and controlled live realtime telephony acceptance within their documented scope.
+
+**RUNTIME OBSERVATION** — the December Homelab check recorded database container health and a failed local application route at the audit cutoff.
 
 **ACTIVE DEVELOPMENT** — deployment adapter code exists, but production cutover of the staged release, business-system adapters and broader operational rollout are not represented as complete.
 

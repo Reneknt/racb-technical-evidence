@@ -22,13 +22,13 @@ Governed n8n workflow engineering with deterministic artifact validation, compat
 
 ### [RACB OperatorOS](./racb-operatoros.md)
 
-Human-governed AI operations cockpit for task control, deterministic routing, governance, persistence, decision/audit workflows, and runtime investigation inside VS Code.
+Human-governed AI operations cockpit for task control, deterministic routing, governance, persistence, and audit workflows inside VS Code. Control-plane validation exercised simulated dispatch. External provider execution remains unverified.
 
-**Evidence:** Verified Implementation + Local Static Verification. **Maturity:** Functional Prototype.
+**Evidence:** Verified Implementation + Local Static Verification + Runtime Control-Plane Validation. **Maturity:** Functional Prototype.
 
 ### [RACB Homelab](./homelab.md)
 
-Version-controlled infrastructure platform for RACBCONSULTING, currently anchored by the RAEN-01 node and combining containerized services, secure service publication, observability, and governed host-level AI execution tooling.
+Version-controlled infrastructure across four independent physical hosts. At the December 13 cutoff, the primary host still carried central infrastructure, production workloads, agent tooling, and observability. The October validation remains a separate historical checkpoint.
 
 **Evidence:** Verified Implementation + Runtime Correlation + Documentation Governance. **Maturity:** Validated Infrastructure Platform.
 
@@ -64,12 +64,12 @@ Commissioned multi-tenant appointment platform under active development for the 
 
 ### [RACB Voice Platform (ANA)](./racb-voice-platform.md)
 
-Governed telephony ingress and realtime voice engineering with durable operational state, explicit authority boundaries, and staged release engineering. The documented target release has not been established as production.
+Governed telephony ingress and realtime voice engineering with historical slice validation. A December local check recorded database health and a failed application route. Production cutover of the staged release remains pending.
 
-**Evidence:** Repository-Documented Implementation + Bounded Slice Validation. **Maturity:** In Development.
+**Evidence:** Repository-Documented Implementation + Bounded Slice Validation + Cutover Engineering, with a December local runtime observation. **Maturity:** In Development.
 
 ### [RACB Content Platform](./racb-content-platform.md)
 
-n8n-based content automation foundation with dedicated PostgreSQL bootstrap, workflow artifacts, editorial pipeline design and a documented compatibility investigation. First LinkedIn text-only publication test passed (owner-reported); carousel and wider production workflows remain unvalidated.
+n8n-based content automation foundation with validated PostgreSQL bootstrap, workflow artifacts and editorial pipeline design. Publication, including carousel publishing, remains unverified for Content Platform. The [RACB Postmaker Phase 3A validation record](racb-content-platform.md#publication-and-development-boundary) documents the text-only publication through the official LinkedIn API.
 
-**Evidence:** Repository-Documented Implementation + Owner-Reported Text Publication Acceptance. **Maturity:** In Development.
+**Evidence:** Repository-Documented Implementation + Infrastructure Bootstrap Validation. **Maturity:** Development Paused / Standby.

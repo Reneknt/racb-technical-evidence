@@ -20,7 +20,7 @@
 
 RACB Content Platform is being developed to automate content preparation, review and publication for RACBCONSULTING and its leadership, while preserving separate editorial identities and auditable operational state.
 
-Development is currently on standby while RACB Postmaker, a separate LinkedIn-specific project, is prioritized. The successful LinkedIn text-only publication reported by the owner belongs to Postmaker, not to this Content Platform.
+Development is on standby while RACB Postmaker, a separate LinkedIn-specific project, is prioritized.
 
 ## The problem
 
@@ -58,7 +58,9 @@ The private repository documents:
 
 The repository's documented infrastructure/bootstrap work is distinct from a validated LinkedIn publication. No successful publication is established for RACB Content Platform at this checkpoint.
 
-RACB Postmaker is a separate, LinkedIn-specific project. Its owner-reported successful text-only publication must not be attributed to this platform. Work on Content Platform is currently paused while Postmaker is prioritized.
+The RACB Postmaker Phase 3A validation record documents one controlled, text-only publication to a personal profile through the official LinkedIn API on 2026-09-26. The operator exercised OAuth, connection validation, and publishing in the deployed application. The application recorded the publication and its remote post identifier. The operator confirmed the result on LinkedIn.
+
+On 2026-09-29, a separate independent closure re-audit passed. Its scope was the software’s publication controls, exercised offline.
 
 ## Verified technology profile
 

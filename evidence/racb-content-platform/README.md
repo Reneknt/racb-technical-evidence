@@ -4,7 +4,7 @@
 
 ## What is documented
 
-Content workflow architecture, database/bootstrap integration and editorial automation. This platform is currently on standby. No completed LinkedIn publication is established for this project; the owner-reported successful LinkedIn text-only publication belongs to the separate RACB Postmaker project. Carousel and wider end-to-end workflows are not claimed as validated.
+Content workflow architecture, PostgreSQL bootstrap validation and the editorial automation foundation. Content Platform is on standby, with publication and broader approval flows still unverified. The separate [RACB Postmaker Phase 3A validation record](../../projects/racb-content-platform.md#publication-and-development-boundary) documents a text-only publication through the official LinkedIn API.
 
 ## Public artifact status
 

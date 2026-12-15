@@ -20,8 +20,8 @@ This evidence center documents implemented engineering work, validation boundari
 | --- | --- |
 | [RACB Agent Factory](projects/racb-agent-factory.md) | Governed agentic delivery, independent review and deterministic controls |
 | [RACB n8n Workflow Factory](projects/racb-n8n-workflow-factory.md) | Workflow engineering, validation and compatibility controls |
-| [RACB OperatorOS](projects/racb-operatoros.md) | Human-governed AI operations cockpit |
-| [RACB Homelab](projects/homelab.md) | Version-controlled infrastructure and runtime correlation |
+| [RACB OperatorOS](projects/racb-operatoros.md) | Functional operations cockpit prototype with simulated dispatch validation |
+| [RACB Homelab](projects/homelab.md) | Four independent hosts, version-controlled infrastructure and dated runtime observations |
 | [RACB Production VPS](projects/racb-production-vps.md) | Production operations, recovery and maintenance validation |
 | [RACBCONSULTING MVP](projects/racbconsulting-mvp.md) | Production assessment application and scheduling-to-CRM handoff |
 | [AgentConfig Auditor](projects/agentconfig-auditor.md) | Deterministic agent configuration preflight |
@@ -30,10 +30,10 @@ This evidence center documents implemented engineering work, validation boundari
 
 ### Development snapshots
 
-The following snapshots describe **work in progress**, not finished production products:
+These snapshots cover **active development** and **standby** projects.
 
-- [RACB Voice Platform (ANA)](projects/racb-voice-platform.md) — governed telephony and realtime voice engineering.
-- [RACB Content Platform](projects/racb-content-platform.md) — n8n/PostgreSQL content automation foundation, currently on standby; no completed publication validated for this project. The successful LinkedIn text-only publication belongs to the separate RACB Postmaker project.
+- [RACB Voice Platform (ANA)](projects/racb-voice-platform.md) — governed telephony and realtime voice engineering, with historical slice validation and production cutover pending.
+- [RACB Content Platform](projects/racb-content-platform.md) — n8n/PostgreSQL content automation foundation on standby. Bootstrap was validated. Publication remains unverified. The separate [RACB Postmaker Phase 3A validation record](projects/racb-content-platform.md#publication-and-development-boundary) documents a text-only publication through the official LinkedIn API.
 
 ## Evidence and disclosure
 

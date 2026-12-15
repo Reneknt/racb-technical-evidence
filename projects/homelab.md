@@ -5,21 +5,23 @@
 | Attribute | Verified status |
 |---|---|
 | Evidence level | **Verified Implementation + Runtime Correlation + Documentation Governance** |
-| Evidence snapshot | **Closed — 2026-10-10** (historical documentation; no fresh production or runtime verification implied) |
+| Historical evidence snapshot | **Closed — 2026-10-10** |
+| Infrastructure audit cutoff | **2026-12-13** (private inventory updated 2026-12-14) |
 | Implementation repository | Private |
-| Audited checkpoint | `7234544` |
+| Historical audited checkpoint | `7234544` |
 | Maturity | **Validated Infrastructure Platform** |
 | Portfolio role | Strong Supporting Project |
 | Primary capability | Infrastructure & Operations |
 | Secondary capability | AI Operations & Governance |
-| Current primary node | RAEN-01 |
+| Physical estate | Four independent hosts |
+| Primary node at the December cutoff | RAEN-01 |
 | Infrastructure model | Docker Compose + selected governed native host tooling |
 
 ## Overview
 
 RACB Homelab is the foundational RACBCONSULTING infrastructure platform used to develop, validate, operate, and document infrastructure for internal systems, automation workloads, AI tooling, and technical experiments.
 
-The platform is currently anchored by **RAEN-01**, its primary infrastructure node.
+At the December cutoff, **RAEN-01** still hosted central infrastructure, production workloads, agent tooling, and observability. The operator confirmed that all four physical hosts were operational. The audit directly inspected the primary host and the intended production host.
 
 The project is managed as a version-controlled infrastructure system rather than as an undocumented server build. Docker Compose definitions, architecture decisions, operational runbooks, host-level tooling configuration, security policy sources, and recovery guidance are maintained in Git alongside the platform documentation.
 
@@ -29,7 +31,7 @@ The implementation repository remains private. This page publishes sanitized arc
 
 ![RACB Homelab container runtime](../evidence/homelab/Infrastructure%20-%20Containers.png)
 
-*Sanitized Portainer evidence showing active infrastructure services and co-located RACB workloads on the current primary node. Internal addressing and published-port mappings are intentionally redacted.*
+*Historical Portainer evidence from the October snapshot showing infrastructure services and co-located RACB workloads on the primary node.*
 
 ## The problem
 
@@ -52,39 +54,32 @@ RACB Homelab was designed around a different operating principle:
 
 ## Platform architecture
 
+The four hosts run independently. The diagram uses functional roles and shows the December inventory, including the roles that were still planned.
+
 ```mermaid
 flowchart TD
-    U[Authorized Operator] --> SSH[Secure Remote Administration]
-    U --> EXT[Protected External Access]
-
-    SSH --> H[RAEN-01 Primary Node]
-    EXT --> TUN[Cloud Tunnel]
-    TUN --> RP[Reverse Proxy]
-
-    H --> DE[Docker Engine]
-    DE --> NET[Shared Docker Network]
-
-    NET --> RP
-    NET --> IAM[Identity / Access Service]
-    NET --> DNS[DNS Service]
-    NET --> OPS[Operations UI]
-    NET --> MON[Availability Monitoring]
-    NET --> AUTO[Automation Workloads]
-
-    H --> OBS[Host Observability]
-    H --> AG[Governed Native AI Tooling]
-
-    AG --> CC[Claude Code]
-    AG --> CX[Codex CLI]
-    AG --> PA[Paseo]
-
-    GIT[Private Infrastructure Repository] --> H
-    GIT --> ADR[Architecture Decisions]
-    GIT --> RUN[Runbooks / Standards]
-    GIT --> CFG[Compose / systemd / Policy Sources]
+    O[Authorized Operator] --> P[Primary Infrastructure Host]
+    P --> C[Core Container Services]
+    P --> W[Co-located Production Workloads]
+    P --> M[Netdata and Uptime Kuma]
+    P --> A[Native Agent Tooling]
+    A --> T[Claude Code, Codex CLI and Paseo]
+    A --> H[Hermes Gateway]
+    G[Version-Controlled Infrastructure] --> P
+    G --> D[ADRs, Runbooks and Service Definitions]
+    L[Local Inference Host] --> I[Ollama CPU Setup Observed December 1]
+    R[Linux Host] -.-> F[Planned Production Migration]
+    S[Fourth Physical Host] -.-> N[Planned Central Observability]
 ```
 
-The architecture deliberately separates containerized infrastructure from selected native host tooling while keeping both inside the same governance and documentation model.
+| Host role | Evidence at the December cutoff |
+|---|---|
+| Primary infrastructure | Directly inspected. Central services, co-located production workloads, agent tooling, and existing observability remained here. |
+| Local inference | December 1 terminal evidence records a CPU-backed Ollama setup, persistent storage, and a successful local API check. The operator confirmed initial testing. Current runtime, models, and performance remained unverified on December 13. |
+| Intended production host | Direct inspection confirmed an operational Linux host. Docker was not detected and the production migration remained pending. |
+| Intended observability host | The operator confirmed the host was operational. Direct inspection and implementation of central observability remained pending. |
+
+Storage upgrades for the primary and local inference hosts were acquired and remained pending installation.
 
 ## Infrastructure-as-code operating model
 
@@ -97,7 +92,7 @@ The private repository represents the platform through several complementary art
 - AppArmor policy source associated with host-level sandboxing work;
 - documentation for installation, validation, recovery, and known limitations.
 
-Runtime application data is intentionally kept outside the Git repository.
+The runtime-data ADR calls for keeping persistent data physically separate from source configuration. The audit found that the n8n data mount sits inside the working tree in a Git-ignored location, with no tracked files observed there. That layout differs from the ADR and remains pending review.
 
 This structure supports a practical rule:
 
@@ -107,7 +102,7 @@ This structure supports a practical rule:
 
 ![RACB Homelab remote infrastructure workspace](../evidence/homelab/VS%20Code%20conectado%20a%20RAEN-01.png)
 
-*Sanitized VS Code Remote SSH evidence showing the version-controlled Homelab workspace on RAEN-01, including architecture decisions, Compose definitions, documentation, policy sources, and systemd configuration. Local operator identity is intentionally redacted.*
+*Historical VS Code Remote SSH evidence from the October snapshot showing the version-controlled workspace, architecture decisions, Compose definitions, documentation, and host tooling definitions.*
 
 ## Implemented infrastructure surface
 
@@ -130,37 +125,36 @@ The repository also contains placeholder directories for future infrastructure c
 
 ## Secure service publication
 
-HTTP services follow a controlled publication path rather than exposing container ports directly as the primary external access method.
+The documented external publication design uses a cloud tunnel and reverse proxy. The December audit confirmed that the tunnel container was running and exercised selected routes through the local proxy. External tunnel connectivity and access controls were outside those checks.
 
 ```mermaid
 flowchart LR
-    I[Internet] --> CF[Cloud Edge / Access Controls]
-    CF --> CT[Cloud Tunnel]
-    CT --> TR[Traefik]
-    TR --> S1[Authorized Service]
-    TR --> S2[Authorized Service]
-    TR --> S3[Authorized Service]
+    I[External Client] -.-> CF[Configured Cloud Access Layer]
+    CF -.-> CT[Cloud Tunnel]
+    CT -.-> TR[Local Reverse Proxy]
+    L[Local Audit Checks] --> TR
+    TR --> S[Selected Service Interfaces]
 ```
 
 ![RACB Homelab secure application publication](../evidence/homelab/Cloudflare%20Tunnel.png)
 
-*Sanitized Cloudflare Tunnel evidence showing multiple published application routes converging on the Homelab reverse-proxy layer. Account identity and application hostnames are intentionally redacted while the Traefik service target remains visible as architectural evidence.*
+*Historical Cloudflare Tunnel evidence from the October snapshot showing the documented publication pattern.*
 
-A recently versioned route also integrates the RACB Agent Factory operator interface into the same reverse-proxy publication pattern.
+In December, the RACB Agent Factory control interface responded locally and through the local proxy. The RACB Connect container was healthy and answered a direct local HTTP request. Voice and Content database containers were healthy. The local Voice and Navigator routes returned HTTP `502` at the cutoff. Each result applies to the component and access path checked.
 
-Private hostnames, addressing, route internals, and tunnel details are intentionally omitted from this public representation.
+The audit also recorded project-specific container networks, selected direct host bindings, and DNS results that differed from the documented inventory. These observations remain pending review. External reachability and effective firewall rules were outside the verification scope.
 
 ## Host observability
 
-The current primary node, RAEN-01, includes dedicated host-level observability through Netdata.
+At the December cutoff, native Netdata and containerized Uptime Kuma were running on the primary host and responded through local checks. Central observability remained planned for the fourth host.
 
 ![RACB Homelab host observability](../evidence/homelab/Host%20Observability.png)
 
-*Live Netdata evidence from RAEN-01 showing CPU, memory, load, thermal, process-state, and disk I/O telemetry on the current primary node.*
+*Historical Netdata evidence from the October snapshot showing host CPU, memory, load, thermal, process-state, and disk I/O telemetry.*
 
 The verified architecture uses host-native observability because host health cannot be inferred reliably only from inside application containers or restricted agent sandboxes.
 
-The documented access path keeps the observability service behind the existing protected publication layer rather than treating the monitoring port itself as a public endpoint.
+Netdata responded directly and through the local proxy. The runbook records a startup timing issue affecting one listener. Recovery after a controlled host reboot or Docker restart remained pending.
 
 This distinction is operationally important:
 
@@ -170,45 +164,25 @@ This distinction is operationally important:
 
 RACB Homelab intentionally allows selected native host-level AI tooling where native execution is technically justified.
 
-Current verified runtime observations on RAEN-01 include:
-
-| Tool | Verified current state |
+| Tool | December 13 observation |
 |---|---|
-| Claude Code | Installed and operational |
-| Codex CLI | Installed and operational |
-| Paseo CLI / daemon | `0.7.2` / `0.7.2` |
-| Paseo local daemon | Running |
-| Connected daemon | Reachable |
-| Claude through daemon | Available |
-| Codex through daemon | Available |
+| Claude Code and Codex CLI | Installed. Functional checks and integration through Paseo for the installed versions remained pending. |
+| Paseo `0.16.2` | Local daemon managed by an active, enabled user service. The installed unit matched the version-controlled baseline. |
+| [Hermes Gateway](https://github.com/NousResearch/hermes-agent) | Nous Research gateway installed, active, and enabled. Its sandbox container was stopped. General agent execution and formal adoption remained pending. |
 
-Native tooling remains subject to the same architectural governance as containerized infrastructure. The repository includes dedicated installation and validation documentation plus an ADR defining the exception to the Compose-first model.
+Native tooling is covered by the same architecture decision and documentation process as containerized infrastructure. The canonical Paseo unit and the separate hardening candidate remain versioned.
 
 ### Current service-management boundary
 
-The current Paseo runtime contains an important documented distinction:
-
-- the canonical `paseo.service` user unit is installed and enabled;
-- that unit is currently inactive;
-- the live daemon is running outside that unit in a login-session scope;
-- service-managed persistence for the live daemon is therefore **not currently validated**;
-- complete recovery following a full host reboot remains pending validation.
-
-This limitation is published deliberately rather than being hidden behind a generic "operational" status.
+The operator reported recovery of remote access on 2026-12-12 after a Paseo startup repair. The December 13 audit directly checked the local service and listener. Remote access, conversation history, and recovery after a full host reboot remained pending direct verification.
 
 ## Historical validation versus current runtime
 
-The repository preserves historical Paseo validation performed under earlier releases while distinguishing it from the current `0.7.2` runtime.
-
-Historical evidence includes earlier mobile, remote-client, terminal-renderer, clipboard, and voice/dictation validation. Those historical results are not presented as if they were automatically revalidated under the current runtime.
-
-Current claims are limited to what has been directly reconfirmed, including current CLI/daemon version, daemon reachability, and Claude/Codex availability through the daemon.
-
-This reconciliation was independently reviewed before being committed to the infrastructure repository.
+The repository retains the August 2026 Paseo installation and upgrade from `0.2.5` to `0.3.0`, with the earlier mobile, remote-client, terminal-renderer, clipboard, and voice/dictation tests. Direct checks on 2026-09-12 confirmed daemon reachability and Claude/Codex availability through Paseo `0.7.2`. Those results apply to their original versions and test conditions. The October snapshot also records that the active daemon ran outside the installed user unit before the December repair.
 
 ## Documentation governance evidence
 
-The latest documentation reconciliation followed a Builder / independent Reviewer workflow:
+The historical reconciliation preserved in the October snapshot followed a Builder / independent Reviewer workflow:
 
 ```mermaid
 flowchart LR
@@ -229,7 +203,7 @@ The review sequence identified and corrected, among other issues:
 
 The final reviewed change passed `git diff --check`, remained documentation-only except for comment changes in a non-active candidate unit, and was committed after independent `PASS`.
 
-This is evidence of documentation governance, not an external certification.
+The December documentation update recorded the four-host inventory, reconciled the overview and runbooks with the audit observations, and retained dated historical records. It distinguishes direct inspection, operator-confirmed observations, documented architectural deviations, and planned work.
 
 ## Architecture decision discipline
 
@@ -246,17 +220,16 @@ A preserved hardened Paseo unit exists as a candidate artifact only. It is not p
 
 ## Security-oriented design boundaries
 
-The verified platform demonstrates several security-oriented practices without claiming a complete hardened or zero-trust environment:
+The documented platform uses the following design practices:
 
 - credentials and runtime secrets are excluded from Git;
-- persistent application data is separated from source configuration;
-- protected external publication is routed through a tunnel and reverse proxy layer;
-- administrative and observability services are not represented as directly Internet-exposed host ports;
+- runtime-data separation is the documented standard, with the observed n8n exception tracked for review;
+- the configured external publication path uses a tunnel and reverse proxy;
 - host-level tooling requires explicit documentation and architectural justification;
 - an AppArmor policy source exists for Codex sandbox-related work;
 - security and sandbox validation gaps remain documented rather than converted into unsupported claims.
 
-Effective AppArmor enforcement, full Codex sandbox validation, disaster recovery, high availability, and complete reboot recovery are **not** claimed as validated by this evidence.
+Effective AppArmor enforcement and full Codex sandbox validation remain pending.
 
 ## Repository governance evidence
 
@@ -282,7 +255,8 @@ The quarantined work is not presented as part of the active RACB Homelab platfor
 | Availability monitoring | Uptime Kuma |
 | Host observability | Netdata |
 | Automation | n8n |
-| Agent tooling | Claude Code, Codex CLI, Paseo |
+| Agent tooling | Claude Code, Codex CLI, Paseo, Hermes Gateway |
+| Local inference | Ollama |
 | Native service management | systemd user/service definitions |
 | Host policy source | AppArmor |
 | Infrastructure source of truth | Git |
@@ -308,29 +282,23 @@ This project provides evidence of capability in:
 
 ## Deliberate boundaries
 
-RACB Homelab is not presented as a highly available production cluster or as an externally certified security platform.
-
-Current verified boundaries include:
-
-- one current primary infrastructure node, RAEN-01;
-- no HA claim;
-- no disaster-recovery certification;
-- complete host-reboot recovery still pending validation;
-- Paseo service-managed persistence not currently validated;
-- effective AppArmor enforcement remains to be confirmed;
-- several future Compose directories are placeholders only;
-- historical client validation is not automatically treated as current-version validation;
-- co-located project workloads do not imply those projects are infrastructure components of the homelab itself.
+- The four independent hosts have no validated high-availability or disaster-recovery capability.
+- Production migration, centralized observability, and storage upgrades remain planned.
+- Full host-reboot recovery, sustained agent workloads, and concurrent execution remain unverified.
+- Local service checks establish point-in-time observations. External access and end-to-end application flows require separate validation.
+- Several future Compose directories remain placeholders. Co-located project services retain their own deployment and validation boundaries.
 
 ## Evidence classification
 
 **VERIFIED IMPLEMENTATION** — repository structure, real Compose definitions, ADRs, runbooks, standards, systemd definitions, policy source, and infrastructure documentation are represented in the private repository.
 
-**RUNTIME CORRELATION** — direct host validation confirms the current Docker/runtime platform, active core services, host observability, current Paseo runtime, and current Claude/Codex availability through the daemon on RAEN-01.
+**RUNTIME OBSERVATION** — direct checks on 2026-12-13 covered the primary infrastructure host and the intended production host. The remaining hosts are described from operator confirmation and, for local inference, earlier terminal evidence.
 
-**DOCUMENTATION GOVERNANCE** — current-state documentation was reconciled against runtime observations and passed an independent review cycle before commit.
+**DOCUMENTATION GOVERNANCE** — the October snapshot retains the independent review record. The December update records architecture, observed runtime, deviations, and pending work in the version-controlled inventory and supporting documentation.
 
-**HISTORICAL EVIDENCE** — earlier validation remains preserved with its original version context rather than being silently rewritten as current-state verification.
+**HISTORICAL VALIDATION** — the October checkpoint, original screenshots, and earlier tool validations retain their dates and version context.
+
+**PLANNED CAPABILITY** — production migration, centralized observability, and storage upgrades remain pending.
 
 ## Disclosure boundary
 

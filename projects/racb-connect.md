@@ -5,7 +5,8 @@
 | Attribute | Verified status |
 |---|---|
 | Evidence level | **Verified Implementation + Production Deployment + Operational Integration** |
-| Evidence snapshot | **Closed — 2026-10-10** (historical documentation; no fresh production or runtime verification implied) |
+| Historical evidence snapshot | **Closed — 2026-10-10** |
+| Local runtime observation | 2026-12-13 (container health and local HTTP check) |
 | Implementation repository | Private |
 | Application version | `1.0.0` |
 | Primary capability | Automation & Integration |
@@ -14,7 +15,7 @@
 | Language / tooling | TypeScript + Astro |
 | Production role | Primary RACBCONSULTING conversion gateway |
 | Production hostname | `connect.racbconsulting.com` |
-| Current production delivery | Static frontend on cPanel / hosting environment |
+| Documented public delivery | Static frontend on cPanel / hosting environment |
 | Primary destination | Business Discovery Call scheduler |
 | Secondary destination | RACBCONSULTING Business Assessment MVP |
 
@@ -185,16 +186,9 @@ The public assets also include the official RACBCONSULTING logo, favicon, robots
 
 ## Deployment design and production boundary
 
-The repository contains a documented container deployment option using a multi-stage Docker build and `nginxinc/nginx-unprivileged` runtime on port `8080`, together with Docker Compose healthcheck configuration and a Caddy reverse-proxy deployment guide.
+The repository documents a container deployment using a multi-stage Docker build, unprivileged nginx, Docker Compose health checks, and a Caddy reverse-proxy deployment guide.
 
-That repository configuration demonstrates a supported deployment design, but it is not presented here as the current production runtime.
-
-The current production Connect frontend is delivered as a static build through the RACBCONSULTING cPanel hosting environment.
-
-Keeping these claims separate is intentional:
-
-- **implemented deployment capability:** Docker + unprivileged nginx + healthcheck + documented Caddy reverse proxy;
-- **current production delivery:** static frontend hosted through cPanel.
+The October evidence documents the public frontend served as a static build through RACBCONSULTING’s cPanel hosting environment. On 2026-12-13, the Connect web container in [Homelab](homelab.md#secure-service-publication) was healthy and responded locally with HTTP `200`. The December check did not reverify the public origin or exercise the full conversion flow.
 
 ## Build and quality controls
 
@@ -221,7 +215,7 @@ This evidence supports an engineering process that includes implementation, revi
 | Architecture | Static-first single-page application |
 | Attribution | Client-side allowlist + `URLSearchParams` |
 | Production build | Astro static build |
-| Current production delivery | cPanel-hosted static frontend |
+| Documented public delivery | cPanel-hosted static frontend |
 | Container option | Multi-stage Docker build |
 | Container runtime | Unprivileged nginx image |
 | Healthcheck design | Static `/health.json` endpoint |
@@ -264,13 +258,15 @@ The following are **not** claimed as native RACB Connect capabilities:
 - direct workflow automation execution;
 - independent proof of QR conversion rates;
 - independent proof of campaign performance;
-- current production execution through the repository's optional Docker/Caddy deployment design.
+- public traffic served by the container observed in December.
 
 ## Evidence classification
 
 **VERIFIED IMPLEMENTATION** — the private repository contains the Astro application, component architecture, attribution module, brand system, production build configuration, container deployment option, healthcheck design, and deployment documentation described here.
 
-**PRODUCTION DEPLOYMENT** — the published production-surface evidence shows the operational RACBCONSULTING Connect gateway with both conversion destinations and the public managed-path model. The current application is delivered as a static frontend through the RACBCONSULTING cPanel hosting environment.
+**PRODUCTION DEPLOYMENT** — the published production-surface evidence shows the operational RACBCONSULTING Connect gateway with both conversion destinations and the public managed-path model. The October snapshot documents static delivery through the RACBCONSULTING cPanel hosting environment.
+
+**RUNTIME OBSERVATION** — the December audit verified the local container health and HTTP response at the cutoff. Public delivery and downstream conversion were outside that check.
 
 **OPERATIONAL INTEGRATION** — published physical evidence shows QR-enabled business-card and branded-apparel entry points feeding the Connect gateway, while the production interface routes visitors into the separate Business Discovery Call scheduler and RACBCONSULTING Business Assessment. Approved attribution parameters are preserved on marked downstream links.
 

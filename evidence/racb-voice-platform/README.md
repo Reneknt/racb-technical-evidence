@@ -4,7 +4,7 @@
 
 ## What is documented
 
-Telephony ingress, realtime voice engineering, operational state and controlled release boundaries. The case documents bounded implementation and validation; it does not establish that the target release has completed production cutover.
+Telephony ingress, historical controlled PSTN acceptance, operational state and cutover engineering. The December local check recorded database health and a failed application route. End-to-end availability and production cutover of the staged release remain unverified.
 
 ## Public artifact status
 

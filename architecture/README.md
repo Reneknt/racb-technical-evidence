@@ -8,8 +8,8 @@ The architectural explanations and diagrams are maintained alongside each projec
 | --- | --- |
 | [Agent Factory](../projects/racb-agent-factory.md#system-architecture) | Governed multi-agent delivery, review separation, deterministic Git gates and durable state |
 | [n8n Workflow Factory](../projects/racb-n8n-workflow-factory.md) | Workflow artifact validation, compatibility and controlled automation |
-| [OperatorOS](../projects/racb-operatoros.md) | Human-controlled operations, execution boundaries and evidence |
-| [Homelab](../projects/homelab.md) | Versioned infrastructure, container services and observability |
+| [OperatorOS](../projects/racb-operatoros.md) | Human-controlled operations cockpit with simulated dispatch at the validated checkpoint |
+| [Homelab](../projects/homelab.md) | Four independent physical hosts, central services, local inference, and planned migrations |
 | [Production VPS](../projects/racb-production-vps.md) | Production hosting, hardening and recovery validation |
 | [RACBCONSULTING MVP](../projects/racbconsulting-mvp.md) | Assessment application, authorization and proposal workflow |
 | [RACB Connect](../projects/racb-connect.md) | Static-first conversion gateway and handoff |

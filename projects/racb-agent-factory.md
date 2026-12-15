@@ -28,7 +28,9 @@ The implementation repository remains private. This page publishes sanitized arc
 
 ![RACB Agent Factory operational dashboard](../evidence/racb-agent-factory/agent-factory-dashboard.jpg)
 
-*Sanitized Control UI evidence showing the operational sprint surface and governed execution state.*
+*Historical Control UI evidence showing the operational sprint surface and governed execution state.*
+
+On 2026-12-13, the control interface responded with HTTP `200` both directly and through the [Homelab](homelab.md#secure-service-publication) local proxy. The check covered interface availability. Sprint execution, provider routing, and external access were outside its scope.
 
 ## The problem
 
@@ -240,6 +242,8 @@ Its documented operating scope is centered on a single operator/host execution m
 **LIVE VALIDATION** — a committed validation artifact records a successful production-wired Builder → independent Reviewer → gates → exact push → `CLOSED` execution against an ephemeral validation repository.
 
 **DOCUMENTED OPERATIONAL EVIDENCE** — the project roadmap records the completed Sprint 037 production-readiness result and full-suite verification figures shown above.
+
+**RUNTIME OBSERVATION** — the December audit recorded a successful local HTTP check of the control interface.
 
 ## Disclosure boundary
 
